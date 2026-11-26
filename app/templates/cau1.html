@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Câu 1 · Chuyển động Brown · Tiểu luận{% endblock %}
+
+{% block content %}
+<section id="cau-1" class="chapter c1">
+    <header class="part-head">
+      <span class="part-no" aria-hidden="true">1</span>
+      <div>
+        <h2>Chuyển động Brown của các hạt bụi trong hộp kín</h2>
+        <p class="lede">Hộp là khối vuông từ −5 đến 5 theo cả ba trục x, y, z. Mỗi hạt bụi nhận một cú đẩy ngẫu nhiên ở mỗi bước thời gian. Khi chạm thành hộp, hạt bị bật lại nên không bao giờ ra ngoài.</p>
+      </div>
+    </header>
+
+    <div class="brief">
+      <div>
+        <h3>Đề bài yêu cầu</h3>
+        <ul>
+          <li>Dùng NumPy và animation để xuất video.</li>
+          <li>Truy vết đường đi của các hạt bụi.</li>
+          <li>Đặt điều kiện để hạt không bay ra khỏi hộp.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Trang này làm gì</h3>
+        <p>Bên trái là mô phỏng chạy trực tiếp: mỗi hạt để lại một vệt màu, đó là đường đi của nó. Bên dưới là số liệu thống kê của tất cả các hạt tại bước đang xem.</p>
+      </div>
+      <div>
+        <h3>Cách dùng</h3>
+        <ul>
+          <li>Kéo chuột trên hình để xoay hộp.</li>
+          <li>Đổi số hạt, số bước và tốc độ bằng thanh trượt.</li>
+          <li>Bấm <strong>Chạy mẫu mới</strong> để có một lần mô phỏng khác.</li>
+          <li>Video .mp4 nằm ở cuối phần này.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lab" role="group" aria-label="Mô phỏng 3D và ba hình chiếu xy, yz, xz">
+      <div class="lab-main">
+        <canvas id="sim" aria-label="Mô phỏng 3D các hạt bụi chuyển động Brown trong hộp" role="img"></canvas>
+        <div class="coord-legend" id="coord-legend" aria-live="off"></div>
+      </div>
+      <div class="lab-side">
+        <figure class="proj-panel">
+          <figcaption>xy</figcaption>
+          <canvas id="proj-xy" aria-label="Hình chiếu xy của các hạt" role="img"></canvas>
+        </figure>
+        <figure class="proj-panel">
+          <figcaption>yz</figcaption>
+          <canvas id="proj-yz" aria-label="Hình chiếu yz của các hạt" role="img"></canvas>
+        </figure>
+        <figure class="proj-panel">
+          <figcaption>xz</figcaption>
+          <canvas id="proj-xz" aria-label="Hình chiếu xz của các hạt" role="img"></canvas>
+        </figure>
+      </div>
+    </div>
+    <p class="note lab-note">Bên trái là hộp 3D, bên phải là ba hình chiếu. Vệt màu là đường đi của từng hạt, và các chấm trắng nhỏ là bụi nền.</p>
+
+      <aside class="sim-controls" aria-label="Điều khiển mô phỏng">
+      <div class="field">
+        <label for="sim-particles">Số hạt bụi <output id="out-particles">30</output></label>
+        <input id="sim-particles" type="range" min="5" max="80" step="1" value="30">
+      </div>
+      <div class="field">
+        <label for="sim-steps">Số bước thời gian <output id="out-steps">7199</output></label>
+        <input id="sim-steps" type="range" min="100" max="7200" step="1" value="7199">
+      </div>
+      <div class="field">
+        <label for="sim-speed">Tốc độ phát <output id="out-speed">20</output> bước/giây</label>
+        <input id="sim-speed" type="range" min="2" max="60" step="1" value="20">
+      </div>
+      <div class="button-row">
+        <button type="button" id="sim-toggle" class="btn btn-ghost">Tạm dừng</button>
+        <button type="button" id="sim-new" class="btn btn-solid">Chạy mẫu mới</button>
+      </div>
+      <dl class="readouts">
+        <div><dt>Bước hiện tại</dt><dd id="readout-step">0 / 0</dd></div>
+        <div><dt>Hạt còn trong hộp</dt><dd id="readout-inside">0 / 0</dd></div>
+        <div><dt>Khoảng cách trung bình</dt><dd id="readout-dist">0,00</dd></div>
+      </dl>
+    </aside>
+
+    <div class="module stats-module">
+      <h3 class="module-title">Số liệu của các hạt tại bước đang xem</h3>
+      <div class="two-col">
+        <div>
+          <table class="data-table" id="stats-table">
+            <thead>
+              <tr><th>Trục</th><th>Trung bình</th><th>Trung vị</th><th>Độ lệch chuẩn</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p class="note"><strong>Trung bình</strong> là tổng chia số hạt. <strong>Trung vị</strong> là giá trị ở giữa khi xếp các hạt theo thứ tự, ít bị ảnh hưởng bởi hạt đi quá xa. <strong>Độ lệch chuẩn</strong> cho biết các hạt tản ra rộng hay hẹp quanh trung bình.</p>
+        </div>
+        <div>
+          <p class="sub-title">Khoảng cách từ mỗi hạt tới vị trí xuất phát</p>
+          <p class="stat-line">Trung bình <strong id="stat-dist-mean">–</strong> · Trung vị <strong id="stat-dist-median">–</strong></p>
+          <div class="chart-box small"><canvas id="chart-hist" aria-label="Phân bố khoảng cách tại bước đang xem" role="img"></canvas></div>
+          <p class="note">Cột cao nghĩa là có nhiều hạt ở khoảng cách đó. Hình dạng này thay đổi theo thời gian.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="module">
+      <h3 class="module-title">Khoảng cách theo thời gian</h3>
+      <div class="chart-box"><canvas id="chart-dist-time" aria-label="Khoảng cách trung bình và trung vị theo bước" role="img"></canvas></div>
+      <p class="note">Đường tím là khoảng cách trung bình, đường hồng là trung vị, tính đến bước đang xem. Đường đi lên vì các hạt dần rời xa điểm xuất phát, nhưng đến một lúc thì đi ngang vì thành hộp chặn lại.</p>
+    </div>
+
+    <div class="sub-block" id="video-mp4">
+      <h3>Video mô phỏng (.mp4, 6 phút)</h3>
+      <video class="video" controls preload="metadata" src="/static/video/brownian_demo.mp4">
+        Trình duyệt của bạn không hỗ trợ thẻ video.
+      </video>
+      <p class="note">
+        Video dài 6 phút, 20 khung mỗi giây, vẽ bằng đúng công thức của phần mô phỏng trên trang, render bằng <code>scripts/render_brownian_video.py</code>. Bên trái là hộp 3D, bên phải là ba hình chiếu xy, yz, xz.
+        <a href="/static/video/brownian_demo.mp4" download id="dl-video">Tải video .mp4</a>
+      </p>
+    </div>
+
+    <div class="reading">
+      <h3>Cách đọc kết quả</h3>
+      <ul>
+        <li><strong>Hạt còn trong hộp</strong> phải luôn bằng tổng số hạt. Nếu bằng, điều kiện không bay ra khỏi hộp đã được giữ.</li>
+        <li><strong>Khoảng cách trung bình</strong> tăng lúc đầu, rồi chậm lại vì hạt bị thành hộp chặn.</li>
+        <li>Các hình chiếu xy, yz, xz là cách nhìn hộp từ ba phía. Đây là điều video mẫu cũng thể hiện.</li>
+      </ul>
+    </div>
+  </section>
+
+<nav class="pager" aria-label="Chuyển câu">
+  <a class="pager-link pager-next" href="/cau-2"><span>Câu 2</span>Bảng điều khiển cổ phiếu</a>
+</nav>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="/static/js/brownian.js"></script>
+{% endblock %}

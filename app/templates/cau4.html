@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Câu 4 · GDP và lạm phát Việt Nam · Tiểu luận{% endblock %}
+
+{% block content %}
+<section id="cau-4" class="chapter c4">
+    <header class="part-head">
+      <span class="part-no" aria-hidden="true">4</span>
+      <div>
+        <h2>Tăng trưởng GDP và lạm phát Việt Nam</h2>
+        <p class="lede">Hai chuỗi dữ liệu theo năm, vẽ bằng seaborn. Phân tích dùng các năm có ở cả hai tệp, từ <span data-field="from">1996</span> đến <span data-field="to">2024</span>.</p>
+      </div>
+    </header>
+
+    <div class="brief">
+      <div>
+        <h3>Đề bài yêu cầu</h3>
+        <ul>
+          <li>Dùng seaborn để vẽ biểu đồ và trực quan hóa dữ liệu.</li>
+          <li>Vẽ và phân tích lạm phát trong mối liên hệ với tăng trưởng GDP qua các năm.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Trang này làm gì</h3>
+        <p>Có năm biểu đồ, mỗi biểu đồ trả lời một câu hỏi. Bên dưới là bảng số liệu kiểm định và phần nhận xét.</p>
+      </div>
+      <div>
+        <h3>Cách dùng</h3>
+        <ul>
+          <li>Đọc phần chú thích ngay dưới mỗi biểu đồ.</li>
+          <li>Đọc bảng số liệu, rồi đọc phần nhận xét ở cuối.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="module chart-module">
+      <h3 class="module-title">1 · GDP và lạm phát qua từng năm</h3>
+      <figure class="chart-figure chart-wide"><img id="img-macro-timeline" alt="Đường tăng trưởng GDP và lạm phát theo năm" loading="lazy"></figure>
+      <p class="note">Đường tím là tăng trưởng GDP, đường hồng là lạm phát. Có thể thấy đỉnh lạm phát năm 2008, nhưng GDP vẫn tăng đều trong cùng thời gian.</p>
+      <dl class="readouts macro-readouts">
+        <div><dt>Hệ số tương quan r</dt><dd data-field="correlation">–</dd></div>
+        <div><dt>Lạm phát đỉnh</dt><dd data-field="peak">–</dd></div>
+        <div><dt>TB lạm phát trước 2015</dt><dd data-field="avg-before">–</dd></div>
+        <div><dt>TB lạm phát từ 2015</dt><dd data-field="avg-after">–</dd></div>
+      </dl>
+    </div>
+
+    <div class="two-col">
+      <div class="module">
+        <h3 class="module-title">2 · GDP và lạm phát cùng năm</h3>
+        <figure class="chart-figure"><img id="img-macro-scatter" alt="Điểm GDP và lạm phát cùng năm, kèm đường hồi quy" loading="lazy"></figure>
+        <p class="note">Mỗi chấm là một năm. Đường cam là xu hướng chung. Đường nằm ngang nghĩa là hai chỉ số ít liên quan.</p>
+      </div>
+      <div class="module">
+        <h3 class="module-title">3 · Phân bố lạm phát theo giai đoạn</h3>
+        <figure class="chart-figure"><img id="img-macro-box" alt="Phân bố lạm phát theo giai đoạn" loading="lazy"></figure>
+        <p class="note">Hộp thể hiện nửa giữa các năm, vạch giữa hộp là trung vị. Chấm nằm ngoài hộp là năm lạm phát bất thường.</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="module">
+        <h3 class="module-title">4 · Trung bình theo giai đoạn</h3>
+        <figure class="chart-figure"><img id="img-macro-periods" alt="Trung bình GDP và lạm phát theo giai đoạn" loading="lazy"></figure>
+        <table class="data-table" id="periods-table">
+          <thead><tr><th>Giai đoạn</th><th>Số năm</th><th>GDP TB</th><th>Lạm phát TB</th><th>Lạm phát cao nhất</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="module">
+        <h3 class="module-title">5 · Độ trễ: GDP hôm nay ảnh hưởng lạm phát sau này?</h3>
+        <figure class="chart-figure"><img id="img-macro-lag" alt="Tương quan theo độ trễ" loading="lazy"></figure>
+        <table class="data-table" id="lag-table">
+          <thead><tr><th>Độ trễ (năm)</th><th>r</th><th>p</th><th>Số cặp năm</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="note">p là xác suất thấy mối quan hệ này do ngẫu nhiên. p càng nhỏ (thường dưới 0,05) thì quan hệ càng đáng tin.</p>
+      </div>
+    </div>
+
+    <div class="module">
+      <h3 class="module-title">Kiểm định thống kê</h3>
+      <table class="data-table" id="stats-macro">
+        <thead><tr><th>Phép đo</th><th>Hệ số</th><th>p</th><th>Ý nghĩa</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="analysis module" id="analysis-macro"></div>
+  </section>
+
+<nav class="pager" aria-label="Chuyển câu">
+  <a class="pager-link pager-prev" href="/cau-3"><span>Câu 3</span>Hồi quy cholesterol</a><a class="pager-link pager-home" href="/"><span>Trang chủ</span>Mục lục</a>
+</nav>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="/static/js/macro.js"></script>
+{% endblock %}

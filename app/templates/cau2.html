@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Câu 2 · Bảng điều khiển cổ phiếu · Tiểu luận{% endblock %}
+
+{% block content %}
+<section id="cau-2" class="chapter c2">
+    <header class="part-head">
+      <span class="part-no" aria-hidden="true">2</span>
+      <div>
+        <h2>Bảng điều khiển biến động giá cổ phiếu</h2>
+        <p class="lede">Tệp <code>abc-8.csv</code> có 7 cột giá, không có tiêu đề và không có cột ngày. Mỗi cột là một mã cổ phiếu, mỗi dòng là một phiên giao dịch, đánh số từ 1 đến 365.</p>
+      </div>
+    </header>
+
+    <div class="brief">
+      <div>
+        <h3>Đề bài yêu cầu</h3>
+        <ul>
+          <li>Dùng tệp <code>abc-xx.csv</code>.</li>
+          <li>Bảng điều khiển gồm 3 phần: bộ lọc và nút điều khiển, bảng số liệu, biểu đồ.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Trang này làm gì</h3>
+        <p>Bạn chọn một mã và một khoảng phiên. Trang sẽ tóm tắt khoảng đó bằng một câu, tính các chỉ số, và vẽ biểu đồ giá.</p>
+      </div>
+      <div>
+        <h3>Cách dùng</h3>
+        <ul>
+          <li>Bước 1: chọn mã cổ phiếu và khoảng phiên.</li>
+          <li>Bước 2: đọc câu tóm tắt ngay dưới bộ lọc.</li>
+          <li>Bước 3: đổi sang chế độ Lợi suất để xem mức thay đổi từng phiên.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="summary-sentence" id="stock-sentence" aria-live="polite">Đang tải dữ liệu…</p>
+
+    <div class="module" id="module-filters">
+      <h3 class="module-title">1 · Bộ lọc và nút điều khiển</h3>
+      <div class="filter-grid">
+        <div class="field">
+          <label for="stock-ticker">Mã cổ phiếu</label>
+          <select id="stock-ticker"></select>
+          <span class="help">Chọn một trong 7 mã.</span>
+        </div>
+        <div class="field">
+          <label for="range-start">Từ phiên</label>
+          <input id="range-start" type="number" min="1" value="1">
+          <span class="help">Phiên 1 là phiên đầu tiên trong tệp.</span>
+        </div>
+        <div class="field">
+          <label for="range-end">Đến phiên</label>
+          <input id="range-end" type="number" min="1" value="1">
+          <span class="help">Phiên 365 là phiên cuối.</span>
+        </div>
+        <div class="field">
+          <label for="ma-window">Đường trung bình động</label>
+          <select id="ma-window">
+            <option value="5">5 phiên</option>
+            <option value="10">10 phiên</option>
+            <option value="20" selected>20 phiên</option>
+            <option value="50">50 phiên</option>
+          </select>
+          <span class="help">Làm mượt đường giá để thấy xu hướng.</span>
+        </div>
+      </div>
+      <div class="button-row">
+        <div class="segmented" role="group" aria-label="Kiểu biểu đồ">
+          <button type="button" class="seg-btn" data-mode="price" aria-pressed="true">Giá</button>
+          <button type="button" class="seg-btn" data-mode="return" aria-pressed="false">Lợi suất từng phiên</button>
+        </div>
+        <button type="button" id="reset-range" class="btn btn-ghost">Toàn bộ 365 phiên</button>
+        <button type="button" id="download-csv" class="btn btn-solid">Tải CSV khoảng đã chọn</button>
+      </div>
+      <p id="stock-status" class="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="module" id="module-table">
+      <h3 class="module-title">2 · Bảng số liệu</h3>
+      <div class="two-col">
+        <div>
+          <p class="sub-title">Chỉ số của khoảng đã chọn</p>
+          <table class="data-table meaning-table" id="summary-table">
+            <thead><tr><th>Chỉ số</th><th>Giá trị</th><th>Ý nghĩa</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div>
+          <p class="sub-title">15 phiên gần nhất trong khoảng</p>
+          <table class="data-table" id="recent-table">
+            <thead><tr><th>Phiên</th><th>Giá</th><th>Lợi suất (%)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="note">Lợi suất là phần trăm giá thay đổi so với phiên trước. Số dương (xanh) là tăng, số âm (hồng) là giảm.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="module" id="module-chart">
+      <h3 class="module-title">3 · Biểu đồ</h3>
+      <div class="chart-wrap">
+        <canvas id="stock-chart" aria-label="Biểu đồ giá hoặc lợi suất cổ phiếu" role="img"></canvas>
+      </div>
+      <div class="legend-help">
+        <span><i class="sw sw-violet"></i>Giá (hoặc lợi suất theo chế độ đang chọn)</span>
+        <span><i class="sw sw-pink"></i>Đường trung bình động</span>
+      </div>
+    </div>
+  </section>
+
+<nav class="pager" aria-label="Chuyển câu">
+  <a class="pager-link pager-prev" href="/cau-1"><span>Câu 1</span>Chuyển động Brown</a><a class="pager-link pager-next" href="/cau-3"><span>Câu 3</span>Hồi quy cholesterol</a>
+</nav>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="/static/js/stocks.js"></script>
+{% endblock %}

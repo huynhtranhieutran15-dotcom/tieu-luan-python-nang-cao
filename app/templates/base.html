@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Tiểu luận Python nâng cao{% endblock %}</title>
+  <meta name="description" content="Tiểu luận Lập trình Python nâng cao: chuyển động Brown, bảng điều khiển cổ phiếu, hồi quy cholesterol, GDP và lạm phát Việt Nam.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="site-bar">
+  <div class="container site-bar-inner">
+    <a class="brand" href="/">Python nâng cao</a>
+    <nav class="site-nav" aria-label="Các câu của tiểu luận">
+      <a class="nav-link n1{% if active == 1 %} is-active{% endif %}" href="/cau-1" {% if active == 1 %}aria-current="page"{% endif %}><span class="nav-no">1</span>Brown</a>
+      <a class="nav-link n2{% if active == 2 %} is-active{% endif %}" href="/cau-2" {% if active == 2 %}aria-current="page"{% endif %}><span class="nav-no">2</span>Cổ phiếu</a>
+      <a class="nav-link n3{% if active == 3 %} is-active{% endif %}" href="/cau-3" {% if active == 3 %}aria-current="page"{% endif %}><span class="nav-no">3</span>Cholesterol</a>
+      <a class="nav-link n4{% if active == 4 %} is-active{% endif %}" href="/cau-4" {% if active == 4 %}aria-current="page"{% endif %}><span class="nav-no">4</span>GDP &amp; lạm phát</a>
+    </nav>
+  </div>
+</header>
+
+<div id="top"></div>
+{% block hero %}{% endblock %}
+
+<main class="container">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>Chạy cục bộ: <code>python -m uvicorn app.main:app</code>, sau đó mở <code>http://127.0.0.1:8000</code>.</p>
+  </div>
+</footer>
+
+<!-- Thỏ tư vấn: góc dưới bên phải -->
+<button type="button" id="assist-toggle" class="assist-toggle" aria-expanded="false" aria-controls="assist-panel"><svg class="bunny" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="24" cy="15" rx="5.5" ry="14" fill="#FFFFFF" stroke="#2B1840" stroke-width="2.5"/><ellipse cx="40" cy="15" rx="5.5" ry="14" fill="#FFFFFF" stroke="#2B1840" stroke-width="2.5"/><ellipse cx="24" cy="15" rx="2.2" ry="9" fill="#FFC2DD"/><ellipse cx="40" cy="15" rx="2.2" ry="9" fill="#FFC2DD"/><ellipse cx="32" cy="43" rx="18" ry="16" fill="#FFFFFF" stroke="#2B1840" stroke-width="2.5"/><circle cx="26" cy="40" r="2.6" fill="#2B1840"/><circle cx="38" cy="40" r="2.6" fill="#2B1840"/><ellipse cx="32" cy="46" rx="2.6" ry="2" fill="#FF5FA2"/><path d="M28 49 Q32 52 36 49" fill="none" stroke="#2B1840" stroke-width="1.8" stroke-linecap="round"/></svg><span>Hỏi Thỏ</span></button>
+<aside id="assist-panel" class="assist-panel" hidden aria-label="Thỏ tư vấn">
+  <header class="assist-head">
+    <div class="assist-title">
+      <svg class="bunny bunny-sm" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="24" cy="15" rx="5.5" ry="14" fill="#FFFFFF" stroke="#2B1840" stroke-width="2.5"/><ellipse cx="40" cy="15" rx="5.5" ry="14" fill="#FFFFFF" stroke="#2B1840" stroke-width="2.5"/><ellipse cx="24" cy="15" rx="2.2" ry="9" fill="#FFC2DD"/><ellipse cx="40" cy="15" rx="2.2" ry="9" fill="#FFC2DD"/><ellipse cx="32" cy="43" rx="18" ry="16" fill="#FFFFFF" stroke="#2B1840" stroke-width="2.5"/><circle cx="26" cy="40" r="2.6" fill="#2B1840"/><circle cx="38" cy="40" r="2.6" fill="#2B1840"/><ellipse cx="32" cy="46" rx="2.6" ry="2" fill="#FF5FA2"/><path d="M28 49 Q32 52 36 49" fill="none" stroke="#2B1840" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <strong>Thỏ tư vấn</strong>
+    </div>
+    <div class="assist-head-actions">
+      <button type="button" id="assist-new" class="assist-small">Trò chuyện mới</button>
+      <button type="button" id="assist-close" class="assist-close" aria-label="Đóng Thỏ">×</button>
+    </div>
+  </header>
+  <form id="assist-keybar" class="assist-keybar" hidden>
+    <label for="assist-keyinput">Dùng Claude: dán khóa API của bạn. Khóa chỉ nằm trong trang này, không được lưu lại.</label>
+    <div class="assist-keyrow">
+      <input id="assist-keyinput" type="password" placeholder="sk-ant-…" autocomplete="off">
+      <button type="submit" class="btn btn-solid">Dùng Claude</button>
+    </div>
+    <p id="assist-keystatus" class="assist-keystatus"></p>
+    <button type="button" id="assist-keyclear" class="assist-small" hidden>Xóa khóa</button>
+  </form>
+  <div id="assist-log" class="assist-log" role="log" aria-live="polite"></div>
+  <form id="assist-form" class="assist-form">
+    <label class="sr-only" for="assist-input">Nhập câu hỏi</label>
+    <textarea id="assist-input" rows="1" placeholder="Hỏi bất cứ điều gì về tiểu luận… (Enter để gửi, Shift+Enter để xuống dòng)"></textarea>
+    <button type="submit" class="assist-send" aria-label="Gửi">Gửi</button>
+  </form>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>window.ASSIST_SYSTEM = {{ assistant_prompt|tojson }};</script>
+<script src="/static/js/main.js"></script>
+<script src="/static/js/assistant.js"></script>
+{% block page_scripts %}{% endblock %}
+</body>
+</html>

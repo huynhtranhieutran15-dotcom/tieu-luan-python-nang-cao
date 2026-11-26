@@ -1,0 +1,18 @@
+# Cấu hình triển khai tự động trên Render (Blueprint).
+# Kết nối repo GitHub, Render sẽ đọc file này và tự build + chạy.
+services:
+  - type: web
+    name: tieu-luan-python-nang-cao
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ASSISTANT_PROVIDER
+        value: anthropic
+      # Khóa API được nhập trong Render Dashboard, không ghi vào mã nguồn
+      - key: ANTHROPIC_API_KEY
+        sync: false

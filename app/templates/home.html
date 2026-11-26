@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Tiểu luận Python nâng cao{% endblock %}
+
+{% block hero %}
+<section class="hero" aria-labelledby="hero-title">
+  <canvas id="dust" class="hero-field" aria-hidden="true"></canvas>
+  <div class="container hero-inner">
+    <h1 id="hero-title">Tiểu luận <span class="hl">Python</span> nâng cao</h1>
+    <p class="hero-lede">Bốn bài toán dữ liệu trên một trang: hạt bụi chuyển động ngẫu nhiên, giá cổ phiếu, cholesterol và lạm phát của cả một nền kinh tế. Mỗi phần đều chạy trực tiếp từ mã Python.</p>
+    <ul class="hero-steps">
+      <li><strong>Câu 1.</strong> Xem hạt bụi di chuyển và đọc số liệu thống kê của chúng.</li>
+      <li><strong>Câu 2.</strong> Chọn mã cổ phiếu và khoảng ngày để xem biến động giá.</li>
+      <li><strong>Câu 3.</strong> Nhập chiều cao, cân nặng, tuổi để xem BMI và cholesterol dự đoán.</li>
+      <li><strong>Câu 4.</strong> Đọc biểu đồ GDP và lạm phát rồi xem phần nhận xét.</li>
+    </ul>
+    <p class="hint">Có thắc mắc? Bấm nút <strong>Hỏi Thỏ</strong> ở góc dưới bên phải.</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="overview" aria-labelledby="overview-title">
+  <h2 id="overview-title" class="sr-only">Mục lục</h2>
+  <ol class="home-list">
+    <li><a href="/cau-1"><span class="no" aria-hidden="true">1</span><div><h3>Chuyển động Brown của hạt bụi</h3><p>Mô phỏng hạt bụi trong hộp kín, số liệu thống kê, video 6 phút.</p></div></a></li>
+    <li><a href="/cau-2"><span class="no" aria-hidden="true">2</span><div><h3>Bảng điều khiển cổ phiếu</h3><p>Chọn mã và khoảng phiên, xem bảng số liệu và biểu đồ giá.</p></div></a></li>
+    <li><a href="/cau-3"><span class="no" aria-hidden="true">3</span><div><h3>Hồi quy cholesterol</h3><p>Ba mô hình hồi quy, và hai widget tính BMI, dự đoán cholesterol.</p></div></a></li>
+    <li><a href="/cau-4"><span class="no" aria-hidden="true">4</span><div><h3>GDP và lạm phát Việt Nam</h3><p>Năm biểu đồ seaborn, kiểm định thống kê và phần nhận xét.</p></div></a></li>
+  </ol>
+</section>
+{% endblock %}

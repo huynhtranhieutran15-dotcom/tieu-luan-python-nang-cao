@@ -1,0 +1,4 @@
+# Thư viện bổ sung cho notebook có IpyWidgets (không cần khi triển khai web)
+-r requirements.txt
+ipywidgets>=8.0
+notebook>=7.0

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Câu 3 · Hồi quy cholesterol · Tiểu luận{% endblock %}
+
+{% block content %}
+<section id="cau-3" class="chapter c3">
+    <header class="part-head">
+      <span class="part-no" aria-hidden="true">3</span>
+      <div>
+        <h2>Hồi quy tuyến tính dự đoán cholesterol</h2>
+        <p class="lede">Dữ liệu <code>health.csv</code> gồm tuổi, BMI và cholesterol của 18 người. Mô hình hồi quy tuyến tính được huấn luyện bằng scikit-learn cho ba trường hợp, rồi dùng để dự đoán cho người mới.</p>
+      </div>
+    </header>
+
+    <div class="brief">
+      <div>
+        <h3>Đề bài yêu cầu</h3>
+        <ul>
+          <li>Phân tích tương quan giữa BMI, tuổi và cholesterol.</li>
+          <li>Ba trường hợp: chol theo tuổi, chol theo BMI, chol theo cả hai.</li>
+          <li>Hai widget: tính BMI, và dự đoán cholesterol.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Trang này làm gì</h3>
+        <p>Đầu tiên là phần phân tích dữ liệu. Sau đó là hai widget. Mỗi widget <strong>tính ngay khi bạn gõ</strong>, không cần bấm nút.</p>
+      </div>
+      <div>
+        <h3>Cách dùng</h3>
+        <ul>
+          <li>Nhập chiều cao (cm) và cân nặng (kg) để xem BMI.</li>
+          <li>Ở widget dự đoán, nhập thêm tuổi để xem cholesterol theo ba mô hình.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="module">
+        <h3 class="module-title">Ma trận tương quan</h3>
+        <figure class="chart-figure"><img id="img-chol-heatmap" alt="Ma trận tương quan giữa tuổi, BMI và cholesterol" loading="lazy"></figure>
+        <p class="note">Số càng gần 1 hoặc −1 thì hai yếu tố càng liên quan chặt. Số gần 0 nghĩa là gần như không liên quan.</p>
+      </div>
+      <div class="module">
+        <h3 class="module-title">Ba trường hợp hồi quy</h3>
+        <table class="data-table" id="cases-table">
+          <thead><tr><th>Trường hợp</th><th>Hệ số góc</th><th>Hệ số chặn</th><th>R²</th><th>RMSE</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="note"><strong>R²</strong> là tỉ lệ biến thiên của cholesterol mà mô hình giải thích được. <strong>RMSE</strong> là sai số trung bình, cùng đơn vị với cholesterol (giả định mmol/L).</p>
+      </div>
+    </div>
+
+    <div class="two-col charts-pair">
+      <figure class="chart-figure"><img id="img-chol-age" alt="Cholesterol theo tuổi, kèm đường hồi quy" loading="lazy"></figure>
+      <figure class="chart-figure"><img id="img-chol-bmi" alt="Cholesterol theo BMI, kèm đường hồi quy" loading="lazy"></figure>
+    </div>
+
+    <div class="analysis module" id="analysis-chol"></div>
+
+    <div class="widgets">
+      <form class="module widget" id="bmi-form" onsubmit="return false;">
+        <h3 class="module-title">Widget 1 · Tính chỉ số BMI</h3>
+        <p class="note">Input: chiều cao và cân nặng. Output: chỉ số BMI và nhóm cân nặng.</p>
+        <div class="field">
+          <label for="bmi-height">Chiều cao (cm)</label>
+          <input id="bmi-height" type="number" min="100" max="250" step="0.5" value="170">
+        </div>
+        <div class="field">
+          <label for="bmi-weight">Cân nặng (kg)</label>
+          <input id="bmi-weight" type="number" min="20" max="250" step="0.5" value="70">
+        </div>
+        <div class="result" id="bmi-result" aria-live="polite"></div>
+        <div class="bmi-scale" aria-hidden="true">
+          <div class="bmi-track"><span class="bmi-marker" id="bmi-marker"></span></div>
+          <div class="bmi-labels"><span>18,5</span><span>25</span><span>30</span><span>35</span><span>40</span></div>
+        </div>
+      </form>
+
+      <form class="module widget" id="predict-form" onsubmit="return false;">
+        <h3 class="module-title">Widget 2 · Dự đoán cholesterol</h3>
+        <p class="note">Input: chiều cao, cân nặng, tuổi. Chiều cao và cân nặng cho BMI, rồi BMI và tuổi đi vào mô hình để dự đoán.</p>
+        <div class="field">
+          <label for="pred-height">Chiều cao (cm)</label>
+          <input id="pred-height" type="number" min="100" max="250" step="0.5" value="170">
+        </div>
+        <div class="field">
+          <label for="pred-weight">Cân nặng (kg)</label>
+          <input id="pred-weight" type="number" min="20" max="250" step="0.5" value="70">
+        </div>
+        <div class="field">
+          <label for="pred-age">Tuổi</label>
+          <input id="pred-age" type="number" min="1" max="120" step="1" value="45">
+        </div>
+        <div class="result" id="predict-result" aria-live="polite"></div>
+        <table class="data-table" id="pred-table">
+          <thead><tr><th>Mô hình</th><th>Cholesterol dự đoán</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="chart-box small"><canvas id="chart-pred-scatter" aria-label="Vị trí người nhập so với dữ liệu huấn luyện" role="img"></canvas></div>
+        <p class="note">Chấm hồng là người bạn vừa nhập, đặt theo tuổi và cholesterol dự đoán. Các chấm tím là 18 người trong dữ liệu.</p>
+      </form>
+    </div>
+
+    <div class="module">
+      <h3 class="module-title">Bảng phân loại BMI theo đề bài</h3>
+      <table class="data-table">
+        <thead><tr><th>Chỉ số BMI</th><th>Phân loại</th><th>Nguy cơ sức khỏe</th></tr></thead>
+        <tbody>
+          <tr><td>Dưới 18,5</td><td>Thiếu cân</td><td>Thấp</td></tr>
+          <tr><td>18,5 đến 24,9</td><td>Bình thường</td><td>Trung bình</td></tr>
+          <tr><td>25 đến 29,9</td><td>Thừa cân</td><td>Tăng nhẹ</td></tr>
+          <tr><td>30 đến 34,9</td><td>Béo phì độ I</td><td>Vừa</td></tr>
+          <tr><td>35 đến 39,9</td><td>Béo phì độ II</td><td>Nặng</td></tr>
+          <tr><td>Từ 40 trở lên</td><td>Béo phì độ III</td><td>Rất nặng</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+<nav class="pager" aria-label="Chuyển câu">
+  <a class="pager-link pager-prev" href="/cau-2"><span>Câu 2</span>Bảng điều khiển cổ phiếu</a><a class="pager-link pager-next" href="/cau-4"><span>Câu 4</span>GDP và lạm phát</a>
+</nav>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="/static/js/cholesterol.js"></script>
+{% endblock %}
